@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: A non-quasi-polynomial count of maximal lattice sections
+  description: For an explicit four-dimensional lattice polytope, the number of distinct sections
+    maximizing lattice-point population under integer dilation is not eventually quasi-polynomial.
+  authors:
+  - Daniel Cahill
+  license: MIT
+  responsible_maintainers:
+  - Daniel Cahill
+classification:
+  arxiv:
+  - math.MG
+  msc2020:
+  - 52B20
+sources:
+- title: A non-quasi-polynomial count of maximal lattice sections
+  authors:
+  - Daniel Cahill
+  id: https://hexagonmath.org/2612.12323v1
+  location: https://hexagonmath.org/2612.12323v1
+  type: paper
+  relationship: formalizes
+  note: Daniel Cahill directed the work. AI contributions are recorded under automation.
+  license: unknown
+  author_endorsement: participated
+- title: 'On lattice diameter segments: algorithms and structure'
+  id: https://arxiv.org/abs/2508.20009v2
+  type: paper
+  relationship: background
+  note: Conjecture 4.8 on page 17 includes the dimension pair used here.
+  authors:
+  - G. Averkov
+  - A. E. Brose
+  - J. A. De Loera
+  - G. Lopez-Campos
+  - A. J. Torres
+related_formalizations:
+- id: https://hexagonmath.org/src/2612.12323v1
+  relationship: adapts
+  note: The Lean 4.19.0 source was combined into one public module and ported to Lean 4.37.1. The
+    port updates the names of two set cardinality lemmas.
+status:
+  scope: The witness uses real affine three-planes in four-space. The proof covers both counting
+    all intersections and requiring dimension three. The result concerns the number of maximizing
+    sections. The theorem about one-dimensional diameter segments remains unaffected.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6.2 Astra
+    - OpenAI GPT-6.3 Astra
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1 with Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. Lean tactics
+      and kernel reduction, Lake builds, axiom inspection and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Apple silicon for the port. Earlier hardware not tracked.
+    prompting_notes: Preserve the hypotheses and conclusions of the preprint and verify the port
+      against an isolated statement.
+  spend_usd: not tracked
+  notes: The preprint credits OpenAI GPT-6.2 Astra and GPT-6.3 Astra for research, proof development,
+    Lean formalization, verification and writing. OpenAI Codex (GPT-6) packaged the proof for Lean
+    4.37.1, prepared the standalone statement and ran local checks. Daniel Cahill directed the research.
+    No independent human peer review or priority determination is claimed.
+fidelity:
+  divergences: The witness uses real affine three-planes in four-space. The proof covers both counting
+    all intersections and requiring dimension three. The result concerns the number of maximizing
+    sections. The theorem about one-dimensional diameter segments remains unaffected.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated local checks of the named declarations, including Lean and Nanoda replay. No
+    separate human review is asserted.
+alignment:
+  namespace: Sections
+  statements:
+  - source: Counterexample under both dimension conventions
+    lean: Sections.counterexample
+    module: Solution
+    status: proved
+    note: The witness uses real affine three-planes in four-space. The proof covers both counting
+      all intersections and requiring dimension three. The result concerns the number of maximizing
+      sections. The theorem about one-dimensional diameter segments remains unaffected.
+  - source: Negation of Conjecture 4.8 for full three-dimensional sections
+    lean: Sections.conjecture_4_8_false
+    module: Solution
+    status: proved
+    note: The witness uses real affine three-planes in four-space. The proof covers both counting
+      all intersections and requiring dimension three. The result concerns the number of maximizing
+      sections. The theorem about one-dimensional diameter segments remains unaffected.
+acknowledgements: Lean contributors, Mathlib contributors, Comparator and Nanoda developers. Source
+  authors and AI assistance are listed above.
